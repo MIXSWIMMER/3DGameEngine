@@ -31,6 +31,17 @@ class Mesh2D:
                                     [dots[2].x, dots[2].y]
                                 ])
 
+
+
+class Mesh3D:
+    def __init__(self, polygons: list["Polygon3D"]):
+        self.polygons = polygons
+
+
+
+
+
+
 class Polygon2D:
     def __init__(self, point1: Vector2D, point2: Vector2D, point3: Vector2D):
         self.vertices = [point1, point2, point3]
@@ -42,8 +53,6 @@ class Polygon2D:
             self.vertices[2] - self.vertices[1],
             self.vertices[0] - self.vertices[2]
         ]
-
-
 
 class Polygon3D:
     def __init__(self, point1: Vector3D, point2: Vector3D, point3: Vector3D):
@@ -58,18 +67,3 @@ class Polygon3D:
             self.vertices[2] - self.vertices[1],
             self.vertices[0] - self.vertices[2]
         ]
-
-
-
-class Collider2D:
-    def __init__(self, mesh: Mesh2D):
-        self.edges = set()
-        self.mesh = mesh
-
-    # TODO
-    def getEdges(self, surface: pg.Surface, color: pg.Color):
-        for triangle in self.mesh.triangles:
-            for i in range(3):
-                pg.draw.line(surface, color, triangle.vertices[i].get(), (triangle.vertices[i] + triangle.getSides()[i]).get(), 2)
-
-

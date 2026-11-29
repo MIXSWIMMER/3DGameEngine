@@ -1,5 +1,7 @@
 import math
 import pygame as pg
+
+from LoadObj import ObjectsLoader
 from Vector import Vector3D, Vector2D
 from Mesh import *
 from utils import *
@@ -22,65 +24,19 @@ look = Vector2D(300, 300)
 vel = Vector2D(0, 0)
 
 
-square = Mesh2D()
+cube = Mesh3D()
+obj = ObjectsLoader.Load("D:\\pythonProjects\\3DGameEngine\\Objects\\cube.obj")
 
-vertices = [Vector2D(100, 100),
-           Vector2D(200, 100),
-           Vector2D(100, 200),
-           Vector2D(200, 200)]
-
-square.triangles = [
-    Polygon2D(vertices[0], vertices[1], vertices[2]),
-    Polygon2D(vertices[3], vertices[1], vertices[2])
-]
-
-collider = Collider2D(square)
-
+cube.polygons = [Polygon3D(
+    Vector3D(obj["vertices"][t[0]-1]),
+    Vector3D(obj["vertices"][t[1]-1]),
+    Vector3D(obj["vertices"][t[2]-1])
+) for t in obj["triangles"]]
 
 
 while True:
     for event in pg.event.get():
         if event.type == pg.QUIT: pg.quit(); break
-
-    keys = pg.key.get_pressed()
-
-    pg.mouse.set_pos(250, 250)
-    r = pg.mouse.get_rel()
-
-    if keys[pg.K_ESCAPE]: pg.quit(); break
-
-    # region move and rotate
-
-    if keys[pg.K_s]: vel -= look.normalized()
-    if keys[pg.K_w]: vel += look.normalized()
-    vel.rotate(-90)
-    if keys[pg.K_a]: vel -= look.normalized()
-    if keys[pg.K_d]: vel += look.normalized()
-    vel.rotate(90)
-
-
-
-    look.rotate(r[0] * 0.2)
-    look.normalize()
-    # endregion
-
-
-
-    vel.normalize() if vel.len() != 0 else 0
-    vel *= 1.1
-
-    p += vel
-
-    vel -= vel * 0.25
-
-    lookRay = Ray2D(p, look.normalized(), 200)
-
-    square.render(sc, (255, 255, 255))
-    collider.getEdges(sc, (255, 0, 0))
-    lookRay.render(sc, (0, 0, 255))
-
-
-    pg.draw.circle(sc, (255, 255, 255), p.get(), 10)
 
 
 
